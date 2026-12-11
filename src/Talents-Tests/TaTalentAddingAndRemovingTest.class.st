@@ -1,7 +1,7 @@
 Class {
 	#name : #TaTalentAddingAndRemovingTest,
 	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests'
+	#category : #'Talents-Tests-Tests'
 }
 
 { #category : #tests }
@@ -50,16 +50,17 @@ TaTalentAddingAndRemovingTest >> testRemovingADepthAliasTalent [
 
 { #category : #tests }
 TaTalentAddingAndRemovingTest >> testRemovingASingleTalent [
+
 	| x |
 	x := Object new.
-	
+
 	x addTalent: taTestTalent.
-	
+
 	self assert: x someMessage equals: 42.
-	
+
 	x removeTalent: taTestTalent.
-	self should:[x someMessage] raise: MessageNotUnderstood.
-	self assert:x class == Object.
+	self should: [ x someMessage ] raise: MessageNotUnderstood.
+	self assert: x class identicalTo: Object
 ]
 
 { #category : #tests }

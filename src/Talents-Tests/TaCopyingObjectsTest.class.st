@@ -1,7 +1,7 @@
 Class {
 	#name : #TaCopyingObjectsTest,
 	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests'
+	#category : #'Talents-Tests-Tests'
 }
 
 { #category : #tests }
@@ -69,16 +69,17 @@ TaCopyingObjectsTest >> testReplacingBag [
 
 { #category : #tests }
 TaCopyingObjectsTest >> testTalentedCopy [
+
 	| t1 x x2 |
 	t1 := self newTalent: #SomeTalent.
 	t1 compile: 'aMessage 
 			^ 42
 	   '.
-	
+
 	x := Object new.
 	x2 := x copyWithTalent: t1.
-	
-	self deny: x == x2.
-	self should:[ x aMessage] raise: MessageNotUnderstood.
+
+	self deny: x identicalTo: x2.
+	self should: [ x aMessage ] raise: MessageNotUnderstood.
 	self assert: x2 aMessage equals: 42
 ]

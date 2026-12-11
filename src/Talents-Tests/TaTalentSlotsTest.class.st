@@ -1,11 +1,11 @@
 Class {
-	#name : #TaTalentSlotsTests,
+	#name : #TaTalentSlotsTest,
 	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests'
+	#category : #'Talents-Tests-Tests'
 }
 
 { #category : #tests }
-TaTalentSlotsTests >> testInitializeSlot [
+TaTalentSlotsTest >> testInitializeSlot [
 	| x |
 	x := Object new.
 	x addTalent: taTalentWithASlotInitialized.
@@ -14,7 +14,7 @@ TaTalentSlotsTests >> testInitializeSlot [
 ]
 
 { #category : #tests }
-TaTalentSlotsTests >> testRenameKeepingOrderSlot [
+TaTalentSlotsTest >> testRenameKeepingOrderSlot [
 	| x t1 |
 	x := Object new.
 	t1 := self newTalent: #T1 with: #(first second third fourth).
@@ -30,7 +30,7 @@ TaTalentSlotsTests >> testRenameKeepingOrderSlot [
 ]
 
 { #category : #tests }
-TaTalentSlotsTests >> testRenameSlot [
+TaTalentSlotsTest >> testRenameSlot [
 	| x |
 	x := Object new.
 	x addTalent: taTalentWithASlotInitialized asTraitComposition >> (#anSlot -> #otherName).
@@ -41,7 +41,7 @@ TaTalentSlotsTests >> testRenameSlot [
 ]
 
 { #category : #tests }
-TaTalentSlotsTests >> testSimpleSlot [
+TaTalentSlotsTest >> testSimpleSlot [
 	| x |
 	x := Object new.
 	x addTalent: taTalentWithASlot.
@@ -51,7 +51,7 @@ TaTalentSlotsTests >> testSimpleSlot [
 ]
 
 { #category : #tests }
-TaTalentSlotsTests >> testTalentSequenceInitialization [
+TaTalentSlotsTest >> testTalentSequenceInitialization [
 	| x |
 	x := Object new.
 	x addTalent: taTalentWithASlotInitialized asTraitComposition + taAnotherInitializedSlot asTraitComposition.
