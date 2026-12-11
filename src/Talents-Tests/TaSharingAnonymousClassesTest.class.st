@@ -1,6 +1,6 @@
 Class {
-	#name : #TaSharingAnonymousClassesTest,
-	#superclass : #TaAbstractTalentTest,
+	#name : 'TaSharingAnonymousClassesTest',
+	#superclass : 'TaAbstractTalentTest',
 	#instVars : [
 		'objectA',
 		'objectB',
@@ -9,10 +9,12 @@ Class {
 		'anotherClass',
 		'objectC'
 	],
-	#category : #'Talents-Tests-Tests'
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 TaSharingAnonymousClassesTest >> setUp [ 
 
 	super setUp.
@@ -31,13 +33,13 @@ TaSharingAnonymousClassesTest >> setUp [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaSharingAnonymousClassesTest >> testHavingTwoObjectsWithTheSameTalentAndDifferentInitialClassDoNotSharesAnonymousClass [
 
 	self deny: objectA class identicalTo: objectB class
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaSharingAnonymousClassesTest >> testHavingTwoObjectsWithTheSameTalentAndInitialClassSharesAnonymousClass [
 
 	self assert: objectA class identicalTo: objectC class

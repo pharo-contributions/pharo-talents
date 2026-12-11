@@ -1,6 +1,6 @@
-Extension { #name : #TaAbstractComposition }
+Extension { #name : 'TaAbstractComposition' }
 
-{ #category : #'*Talents' }
+{ #category : '*Talents' }
 TaAbstractComposition >> >> anAssociation [
 
 	^ self @@ { anAssociation }

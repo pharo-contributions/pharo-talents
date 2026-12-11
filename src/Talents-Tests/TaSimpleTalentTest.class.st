@@ -1,10 +1,12 @@
 Class {
-	#name : #TaSimpleTalentTest,
-	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests-Tests'
+	#name : 'TaSimpleTalentTest',
+	#superclass : 'TaAbstractTalentTest',
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaSimpleTalentTest >> testAdding2SimpleTalent [
 	| x t2 |
 	x := Object new.
@@ -34,7 +36,7 @@ TaSimpleTalentTest >> testAdding2SimpleTalent [
 
 ]
 
-{ #category : #'tests-traits' }
+{ #category : 'tests-traits' }
 TaSimpleTalentTest >> testAdding2SimpleTrait [
 	| x t2 traitedClass |
 	traitedClass := Object copyWithTrait: taTestTalent.
@@ -64,7 +66,7 @@ TaSimpleTalentTest >> testAdding2SimpleTrait [
 
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaSimpleTalentTest >> testAddingSimpleTalent [
 	| x |
 	x := Object new.
@@ -74,7 +76,7 @@ TaSimpleTalentTest >> testAddingSimpleTalent [
 	self deny: (Object canUnderstand: #someMessage).
 ]
 
-{ #category : #'tests-traits' }
+{ #category : 'tests-traits' }
 TaSimpleTalentTest >> testAddingSimpleTrait [
 	| x traitedClass |
 	traitedClass := Object copyWithTrait: taTestTalent.
@@ -84,7 +86,7 @@ TaSimpleTalentTest >> testAddingSimpleTrait [
 	self deny: (Object canUnderstand: #someMessage).
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaSimpleTalentTest >> testClassSideMethods [
 	| x |
 	x := TaTestClassWithInstanceVariable new.
@@ -96,7 +98,7 @@ TaSimpleTalentTest >> testClassSideMethods [
 
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaSimpleTalentTest >> testCopyingObjectState [
 	| x |
 	x := TaTestClassWithInstanceVariable new.

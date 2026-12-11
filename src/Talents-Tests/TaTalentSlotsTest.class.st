@@ -1,10 +1,12 @@
 Class {
-	#name : #TaTalentSlotsTest,
-	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests-Tests'
+	#name : 'TaTalentSlotsTest',
+	#superclass : 'TaAbstractTalentTest',
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentSlotsTest >> testInitializeSlot [
 	| x |
 	x := Object new.
@@ -13,7 +15,7 @@ TaTalentSlotsTest >> testInitializeSlot [
 	self assert: x anSlot equals: 55.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentSlotsTest >> testRenameKeepingOrderSlot [
 	| x t1 |
 	x := Object new.
@@ -29,7 +31,7 @@ TaTalentSlotsTest >> testRenameKeepingOrderSlot [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentSlotsTest >> testRenameSlot [
 	| x |
 	x := Object new.
@@ -40,7 +42,7 @@ TaTalentSlotsTest >> testRenameSlot [
 	self should: [ x instVarAt: #anSlot ] raise: Error
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentSlotsTest >> testSimpleSlot [
 	| x |
 	x := Object new.
@@ -50,7 +52,7 @@ TaTalentSlotsTest >> testSimpleSlot [
 	self assert: x anSlot equals: 23.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentSlotsTest >> testTalentSequenceInitialization [
 	| x |
 	x := Object new.

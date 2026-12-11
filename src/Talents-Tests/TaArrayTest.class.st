@@ -1,10 +1,12 @@
 Class {
-	#name : #TaArrayTest,
-	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests-Tests'
+	#name : 'TaArrayTest',
+	#superclass : 'TaAbstractTalentTest',
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaArrayTest >> testInitializeSlot [
 	| x |
 	x := {1. 2. 3}.

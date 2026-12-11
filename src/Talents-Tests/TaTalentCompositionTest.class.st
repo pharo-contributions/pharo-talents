@@ -1,10 +1,12 @@
 Class {
-	#name : #TaTalentCompositionTest,
-	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests-Tests'
+	#name : 'TaTalentCompositionTest',
+	#superclass : 'TaAbstractTalentTest',
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testAddingTwoNonClashingTalents [
 	| x |
 	x := TaTestClassWithInstanceVariable new.
@@ -20,7 +22,7 @@ TaTalentCompositionTest >> testAddingTwoNonClashingTalents [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testAliasMethod [
 	| x |
 	x := Object new.
@@ -31,7 +33,7 @@ TaTalentCompositionTest >> testAliasMethod [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testAliasRecursiveMethod [
 	" The alias is not rewriting the uses of this message inside the talent. A deep alias performs this"
 	| x |
@@ -43,7 +45,7 @@ TaTalentCompositionTest >> testAliasRecursiveMethod [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testDeepAliasRecursiveMethod [
 	" The alias is not rewriting the uses of this message inside the talent. A deep alias performs this"
 	| x |
@@ -55,7 +57,7 @@ TaTalentCompositionTest >> testDeepAliasRecursiveMethod [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testRemovingMethod [
 	| x |
 	x := Object new.
@@ -66,7 +68,7 @@ TaTalentCompositionTest >> testRemovingMethod [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testValidateDuplicateMethod [
 	| x t1 t2|
 
@@ -81,7 +83,7 @@ TaTalentCompositionTest >> testValidateDuplicateMethod [
 	self should:[x addTalent: t1 , t2] raise:Error.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testValidateDuplicateSlot [
 	| x t1 t2|
 
@@ -94,7 +96,7 @@ TaTalentCompositionTest >> testValidateDuplicateSlot [
 	self should:[x addTalent: t1 , t2] raise:Error.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentCompositionTest >> testValidateDuplicationOfTalent [
 	| x |
 	x := Object new.

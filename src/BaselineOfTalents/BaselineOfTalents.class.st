@@ -1,10 +1,11 @@
 Class {
-	#name : #BaselineOfTalents,
-	#superclass : #BaselineOf,
-	#category : 'BaselineOfTalents'
+	#name : 'BaselineOfTalents',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfTalents',
+	#package : 'BaselineOfTalents'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfTalents >> baseline: spec [
 	<baseline>
 	spec for: #common do: [ spec

@@ -10,20 +10,22 @@ Talents that send `anInstanceVariable` use me to check that a talent can use the
 - **anInstanceVariable** (`Object`): a value that the tests set and read through the talent.
 "
 Class {
-	#name : #TaTestClassWithInstanceVariable,
-	#superclass : #Object,
+	#name : 'TaTestClassWithInstanceVariable',
+	#superclass : 'Object',
 	#instVars : [
 		'anInstanceVariable'
 	],
-	#category : #'Talents-Tests-Fixtures'
+	#category : 'Talents-Tests-Fixtures',
+	#package : 'Talents-Tests',
+	#tag : 'Fixtures'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TaTestClassWithInstanceVariable >> anInstanceVariable [
 	^ anInstanceVariable
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TaTestClassWithInstanceVariable >> anInstanceVariable: anObject [
 	anInstanceVariable := anObject
 ]

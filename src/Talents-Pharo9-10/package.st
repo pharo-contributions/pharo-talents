@@ -1,1 +1,1 @@
-Package { #name : #'Talents-Pharo9-10' }
+Package { #name : 'Talents-Pharo9-10' }
