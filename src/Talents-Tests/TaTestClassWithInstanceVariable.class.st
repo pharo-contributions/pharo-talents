@@ -1,7 +1,10 @@
 Class {
 	#name : #TaTestClassWithInstanceVariable,
 	#superclass : #Object,
-	#category : 'Talents-Tests'
+	#instVars : [
+		'anInstanceVariable'
+	],
+	#category : #'Talents-Tests'
 }
 
 { #category : #accessing }
