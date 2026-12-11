@@ -9,10 +9,10 @@ Class {
 		'anotherClass',
 		'objectC'
 	],
-	#category : #'Talents-Tests'
+	#category : #'Talents-Tests-Tests'
 }
 
-{ #category : #tests }
+{ #category : #running }
 TaSharingAnonymousClassesTest >> setUp [ 
 
 	super setUp.
@@ -34,17 +34,11 @@ TaSharingAnonymousClassesTest >> setUp [
 { #category : #tests }
 TaSharingAnonymousClassesTest >> testHavingTwoObjectsWithTheSameTalentAndDifferentInitialClassDoNotSharesAnonymousClass [
 
-	self deny: objectA class == objectB class
-
-	       
-
+	self deny: objectA class identicalTo: objectB class
 ]
 
 { #category : #tests }
 TaSharingAnonymousClassesTest >> testHavingTwoObjectsWithTheSameTalentAndInitialClassSharesAnonymousClass [
 
-	self assert: objectA class == objectC class
-
-	       
-
+	self assert: objectA class identicalTo: objectC class
 ]

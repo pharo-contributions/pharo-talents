@@ -12,7 +12,7 @@ Class {
 		'createdClasses',
 		'taTalentWithClassSide'
 	],
-	#category : #'Talents-Tests'
+	#category : #'Talents-Tests-Tests'
 }
 
 { #category : #'instance creation' }
@@ -28,7 +28,7 @@ TaAbstractTalentTest >> newClass: aName with: slots [
 	^class.
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 TaAbstractTalentTest >> newTalent: aName [
 	^ self newTalent:aName with:#().
 ]
@@ -49,42 +49,44 @@ TaAbstractTalentTest >> newTalent: aName with: slots [
 
 { #category : #running }
 TaAbstractTalentTest >> setUp [
-	TalentInstaller reset.
-	
-	createdClasses := Set new.
-	
 
-	taTestTalent := self newTalent:#TaTestTalent.
+	super setUp.
+	TalentInstaller reset.
+
+	createdClasses := Set new.
+
+
+	taTestTalent := self newTalent: #TaTestTalent.
 	taTestTalent compile: '
 	someMessage
 	^ 42.'.
-	
-	taTestTalentUsingAMessageDefined := self newTalent:#TaTestTalentUsingAMessageDefined.
+
+	taTestTalentUsingAMessageDefined := self newTalent: #TaTestTalentUsingAMessageDefined.
 	taTestTalentUsingAMessageDefined compile: '
 	anotherMessage
 	^ self anInstanceVariable.'.
-	
+
 	taTestTalentWithTwoMethods := self newTalent: #TaTestTalentWithTwoMethods.
 	taTestTalentWithTwoMethods compile: ' aM1 ^ 42'.
 	taTestTalentWithTwoMethods compile: ' aM2 ^ 22'.
-	
+
 	taRecursiveMethodTalent := self newTalent: #TaRecursiveMethodTalent.
 	taRecursiveMethodTalent compile: '
 		someRecursive: x 
 			^ x = 0 ifTrue:[ 0 ] ifFalse:[ x + (self someRecursive: x - 1) ]
 	'.
-	
-	taTalentWithASlot := self newTalent: #TaTalentWithASlot with: {#anSlot => InstanceVariableSlot}.
+
+	taTalentWithASlot := self newTalent: #TaTalentWithASlot with: { (#anSlot => InstanceVariableSlot) }.
 	taTalentWithASlot compile: '
 		anSlot
 			^ anSlot.
 	'.
-		taTalentWithASlot compile: '
+	taTalentWithASlot compile: '
 		anSlot: aValue
 			anSlot:=aValue.
 	'.
-	
-	taTalentWithASlotInitialized := self newTalent: #TaTalentWithASlotInitiliazed with: #(anSlot).
+
+	taTalentWithASlotInitialized := self newTalent: #TaTalentWithASlotInitiliazed with: #( anSlot ).
 	taTalentWithASlotInitialized compile: '
 		anSlot
 			^ anSlot.
@@ -93,8 +95,8 @@ TaAbstractTalentTest >> setUp [
 		initializeTalent
 			anSlot := 55.
 	'.
-	
-	taAnotherInitializedSlot := self newTalent: #TaAnotherInitializedSlot with: #(anotherSlot).
+
+	taAnotherInitializedSlot := self newTalent: #TaAnotherInitializedSlot with: #( anotherSlot ).
 	taAnotherInitializedSlot compile: '
 		anotherSlot
 			^ anotherSlot.
@@ -104,11 +106,11 @@ TaAbstractTalentTest >> setUp [
 			anotherSlot := 93.
 	'.
 
-	taTalentWithClassSide := self newTalent: #TaTalentWithClassSide with: #().
+	taTalentWithClassSide := self newTalent: #TaTalentWithClassSide with: #(  ).
 	taTalentWithClassSide class compile: '
 	aClassMessage 
 		^ 42
-	'.
+	'
 ]
 
 { #category : #running }
@@ -116,4 +118,5 @@ TaAbstractTalentTest >> tearDown [
 	TalentInstaller reset.
 	createdClasses do:#removeFromSystem.
 	createdClasses := nil.
+	super tearDown
 ]

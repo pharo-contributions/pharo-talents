@@ -1,3 +1,27 @@
+"
+I add talents (traits) to single objects and remove them, without changing the class of other instances.
+
+To add a talent to an object, I create an anonymous subclass of its class that uses the talent, copy the object into an instance of that subclass, and make the old object `becomeForward:` the copy. Removing a talent does the same with the remaining talents, or with the original class when none is left. `Class>>#addTrait:` does the same for a class itself.
+
+The messages of `Object` and `Class` in the `*Talents` protocol send their work to my unique instance.
+
+## Implementation Notes
+
+- Objects with the same original class and the same talents share one anonymous class: `TalentInstaller>>#extendClass:with:` looks it up before creating one.
+- The anonymous classes are registered as users of their traits. Before a class is replaced or forgotten, `TalentInstaller>>#unregisterFromTraits:` removes it from them: a stale user breaks the trait when it changes or is removed.
+- `becomeForward:copyHash:` gives the new class the hash of the old one, so the hashed collections holding the new class must be rehashed after it.
+- `TalentInstaller class>>#reset` forgets the unique instance and unregisters its anonymous classes from their traits. The objects that still have talents keep their anonymous class, but the next unique instance does not know it, so these talents can no longer be removed.
+
+## Variables
+
+### Instance variables
+
+- **talentedClasses** (`WeakKeyDictionary` of anonymous class -> `TaAbstractComposition`): the anonymous classes I created, with the talents each one uses.
+
+### Class instance variables
+
+- **uniqueInstance** (`TalentInstaller`): the instance used by the `*Talents` messages. It is `nil` until first used and after `TalentInstaller class>>#reset`.
+"
 Class {
 	#name : #TalentInstaller,
 	#superclass : #Object,
@@ -10,7 +34,7 @@ Class {
 	#category : #'Talents-Installer'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'class initialization' }
 TalentInstaller class >> reset [
 	uniqueInstance ifNotNil: [ :installer |
 		installer
@@ -19,7 +43,7 @@ TalentInstaller class >> reset [
 	uniqueInstance := nil.
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 TalentInstaller class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
 ]
@@ -114,14 +138,14 @@ TalentInstaller >> doCopyObject: anObject withTalent: aTalent [
 
 { #category : #operations }
 TalentInstaller >> doCopyObject: anObject withoutTalent: aClass [
+
 	| originalClass newObject newClass calculatedTalent talentToRemove |
-	
 	talentToRemove := aClass asTraitComposition.
-	
+
 	originalClass := self findOriginalClass: anObject class.
 	calculatedTalent := self calculateNewTalentFor: anObject removing: talentToRemove.
 
-	calculatedTalent ifNotNil: [ newClass := self extendClass: originalClass with: calculatedTalent ] ifNil: [ newClass := originalClass ].
+	newClass := calculatedTalent ifNil: [ originalClass ] ifNotNil: [ self extendClass: originalClass with: calculatedTalent ].
 
 	newObject := self copyObject: anObject withNewClass: newClass.
 
@@ -154,7 +178,9 @@ TalentInstaller >> findOriginalClass: aClass [
 
 { #category : #initialization }
 TalentInstaller >> initialize [
-	talentedClasses := WeakKeyDictionary new.
+
+	super initialize.
+	talentedClasses := WeakKeyDictionary new
 ]
 
 { #category : #'public API' }
