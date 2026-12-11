@@ -17,25 +17,28 @@ TaTalentSlotsTest >> testInitializeSlot [
 
 { #category : 'tests' }
 TaTalentSlotsTest >> testRenameKeepingOrderSlot [
+
 	| x t1 |
 	x := Object new.
-	t1 := self newTalent: #T1 with: #(first second third fourth).
-	
-	x addTalent: (t1 asTraitComposition >> (#second -> #otherName)) >> (#fourth -> #last).
+	t1 := self newTalent: #T1 with: #( first second third fourth ).
 
-	self assert: x class allInstVarNames equals: #(first otherName third last).
+	x addTalent: t1 asTraitComposition @@ {
+		(#second -> #otherName).
+		(#fourth -> #last) }.
+
+	self assert: x class allInstVarNames equals: #( first otherName third last ).
 	self assert: (x class instVarIndexFor: #first) equals: 1.
 	self assert: (x class instVarIndexFor: #otherName) equals: 2.
 	self assert: (x class instVarIndexFor: #third) equals: 3.
-	self assert: (x class instVarIndexFor: #last) equals: 4.
-
+	self assert: (x class instVarIndexFor: #last) equals: 4
 ]
 
 { #category : 'tests' }
 TaTalentSlotsTest >> testRenameSlot [
+
 	| x |
 	x := Object new.
-	x addTalent: taTalentWithASlotInitialized asTraitComposition >> (#anSlot -> #otherName).
+	x addTalent: taTalentWithASlotInitialized asTraitComposition @@ { (#anSlot -> #otherName) }.
 
 	self assert: x anSlot equals: 55.
 	self assert: (x instVarNamed: #otherName) equals: 55.
