@@ -12,7 +12,10 @@ Class {
 
 { #category : #'as yet unclassified' }
 TalentInstaller class >> reset [
-	uniqueInstance ifNotNil:#unsubscribe.
+	uniqueInstance ifNotNil: [ :installer |
+		installer
+			unregisterTalentedClasses;
+			unsubscribe ].
 	uniqueInstance := nil.
 ]
 
@@ -33,7 +36,12 @@ TalentInstaller >> addTalent: aClass toObject: anObject [
 TalentInstaller >> addTrait: aTrait toClass: aClass [
 	| traitedClass |
 	traitedClass := self doCopyClass: aClass withTrait: aTrait asTraitComposition.
+	self unregisterFromTraits: aClass.
+	talentedClasses removeKey: aClass ifAbsent: [  ].
 	aClass becomeForward: traitedClass copyHash: true.
+	"The new class was registered with its own hash, and it now has the hash of aClass"
+	talentedClasses rehash.
+	traitedClass traitComposition allTraits do: [ :trait | trait users rehash ].
 	^ traitedClass
 ]
 
@@ -161,6 +169,19 @@ TalentInstaller >> removeTalent: aClass fromObject: anObject [
 TalentInstaller >> talent: aTalent addedTo: anObject [
 
 	aTalent initializeObject: anObject
+]
+
+{ #category : #operations }
+TalentInstaller >> unregisterFromTraits: aClass [
+	"The class is about to be replaced by another one or forgotten. If it stays registered as a user of its traits, they will try to update it, and the obsolete class can break them."
+
+	aClass traitComposition allTraits do: [ :trait | trait removeUser: aClass ].
+	aClass class traitComposition allTraits do: [ :trait | trait removeUser: aClass class ]
+]
+
+{ #category : #operations }
+TalentInstaller >> unregisterTalentedClasses [
+	talentedClasses keysDo: [ :class | self unregisterFromTraits: class ]
 ]
 
 { #category : #'events handling' }
