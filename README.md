@@ -15,12 +15,12 @@ This is an implementation of the idea presented in the work of [Ressia et al. "T
 
 ## Install Talents
 
-Talents is developed using the new Traits implementation of Pharo8. Install with:
+Talents works on Pharo 9 and later. Install with:
 
 ```
 Metacello new
   baseline: 'Talents';
-  repository: 'github://tesonep/pharo-talents/src';
+  repository: 'github://pharo-contributions/pharo-talents:master/src';
   load.
 ```
 
