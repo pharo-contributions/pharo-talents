@@ -15,27 +15,14 @@ Class {
 	#category : #'Talents-Tests'
 }
 
-{ #category : #testing }
-TaAbstractTalentTest >> classInstallerBuildsTraits [
-	"The class builder of Pharo 7 and 8 can neither create traits nor set a package."
-
-	^ ShiftClassBuilder canUnderstand: #beTrait
-]
-
 { #category : #'instance creation' }
 TaAbstractTalentTest >> newClass: aName with: slots [
-	"Pharo 7 and 8 do not have the class installer API used here"
-
-	<ignoreNotImplementedSelectors: #( #subclass:slots:classVariables:package: )>
 	| class |
-	class := self classInstallerBuildsTraits
-		ifTrue: [
-			self class classInstaller make: [ :builder |
-				builder
-					name: aName;
-					slots: slots;
-					package: 'Talents-Tests-TestClasses' ] ]
-		ifFalse: [ Object subclass: aName slots: slots classVariables: #() package: 'Talents-Tests-TestClasses' ].
+	class := self class classInstaller make: [ :builder |
+		builder
+			name: aName;
+			slots: slots;
+			package: 'Talents-Tests-TestClasses' ].
 	createdClasses add:class.
 	
 	^class.
@@ -48,19 +35,13 @@ TaAbstractTalentTest >> newTalent: aName [
 
 { #category : #'instance creation' }
 TaAbstractTalentTest >> newTalent: aName with: slots [
-	"Pharo 7 and 8 do not have the class installer API used here"
-
-	<ignoreNotImplementedSelectors: #( #named:uses:slots:category:env: )>
 	| class |
-	class := self classInstallerBuildsTraits
-		ifTrue: [
-			self class classInstaller make: [ :builder |
-				builder
-					name: aName;
-					slots: slots;
-					package: 'Talents-Tests-TestClasses';
-					beTrait ] ]
-		ifFalse: [ Trait named: aName uses: { } slots: slots category: 'Talents-Tests-TestClasses' env: self class environment ].
+	class := self class classInstaller make: [ :builder |
+		builder
+			name: aName;
+			slots: slots;
+			package: 'Talents-Tests-TestClasses';
+			beTrait ].
 	createdClasses add:class.
 	
 	^class.
