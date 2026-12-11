@@ -1,7 +1,7 @@
 Class {
 	#name : #TaTalentSlotsTests,
 	#superclass : #TaAbstractTalentTest,
-	#category : 'Talents-Tests'
+	#category : #'Talents-Tests'
 }
 
 { #category : #tests }

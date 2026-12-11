@@ -1,7 +1,7 @@
 Class {
 	#name : #TaTalentAddingAndRemovingTest,
 	#superclass : #TaAbstractTalentTest,
-	#category : 'Talents-Tests'
+	#category : #'Talents-Tests'
 }
 
 { #category : #tests }
