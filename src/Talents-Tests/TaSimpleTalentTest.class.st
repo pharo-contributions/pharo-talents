@@ -87,6 +87,37 @@ TaSimpleTalentTest >> testAddingSimpleTrait [
 ]
 
 { #category : 'tests-traits' }
+TaSimpleTalentTest >> testAddingTraitKeepsTheClassSideState [
+
+	| talent traitedClass |
+	talent := self newTalent: #TaTalentWithAClassSideSlot with: #(  ) classSlots: #( aClassSideSlot ).
+	traitedClass := TaTestClassWithInstanceVariable copyWithTrait: talent.
+	traitedClass instVarNamed: #aClassSideSlot put: 42.
+
+	traitedClass addTrait: taTestTalent.
+
+	self assert: (traitedClass instVarNamed: #aClassSideSlot) equals: 42
+]
+
+{ #category : 'tests-traits' }
+TaSimpleTalentTest >> testAddingTraitKeepsTheStateOfExistingInstances [
+
+	| traitedClass x |
+	traitedClass := TaTestClassWithInstanceVariable copyWithTrait: taTestTalent.
+	x := traitedClass new.
+	x anInstanceVariable: 23.
+
+	traitedClass addTrait: taTalentWithASlot.
+
+	self assert: x class identicalTo: traitedClass.
+	self assert: x anInstanceVariable equals: 23.
+	self assert: x anSlot isNil.
+	x anSlot: 42.
+	self assert: x anSlot equals: 42.
+	self assert: x anInstanceVariable equals: 23
+]
+
+{ #category : 'tests-traits' }
 TaSimpleTalentTest >> testAddingTraitToAClassNotCreatedByTalents [
 
 	self should: [ TaTestClassWithInstanceVariable addTrait: taTestTalent ] raise: Error.
