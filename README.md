@@ -4,86 +4,137 @@
     <img alt="Pharo" src="https://img.shields.io/static/v1?style=for-the-badge&message=Pharo&color=3297d4&logo=Harbor&logoColor=FFFFFF&label=" />
 </a>
 
-Talents are Traits that are installed on single objects.
+[![CI](https://github.com/pharo-contributions/pharo-talents/actions/workflows/tests.yml/badge.svg)](https://github.com/pharo-contributions/pharo-talents/actions/workflows/tests.yml)
 
-Pharo-Talents is a library that provides a clean implementation of Talents for Pharo Smalltalk. 
-It is based in a new implementation of the ClassBuilder and Traits that allows the creation of really independent classes in the system.
+Talents add behavior and state to a single object at run time, without changing its class or the other instances of the class.
 
-Talents enables adding and removing behavior and state to objects, without modifying the classes.
+A talent is a regular Pharo trait. Talents reuses the traits of Pharo, so any trait or trait composition can be added to an object.
 
-This is an implementation of the idea presented in the work of [Ressia et al. "Talents: an environment for dynamically composing units of reuse"](http://scg.unibe.ch/archive/papers/Ress12eTalentsSPE.pdf).
+This is an implementation of the idea presented in [Ressia et al. "Talents: an environment for dynamically composing units of reuse"](https://scg.unibe.ch/archive/papers/Ress12eTalentsSPE.pdf).
 
-## Install Talents
+- [Talents for Pharo](#talents-for-pharo)
+	- [Installation](#installation)
+	- [Adding and removing talents](#adding-and-removing-talents)
+	- [Talents with state](#talents-with-state)
+	- [Composing talents](#composing-talents)
+	- [Adding traits to classes](#adding-traits-to-classes)
+	- [How it works](#how-it-works)
 
-Talents works on Pharo 9 and later. Install with:
+## Installation
 
-```
+Talents works on Pharo 9 to 15.
+
+```Smalltalk
 Metacello new
-  baseline: 'Talents';
-  repository: 'github://pharo-contributions/pharo-talents:master/src';
-  load.
+	baseline: 'Talents';
+	repository: 'github://pharo-contributions/pharo-talents:v4.0.0/src';
+	load.
 ```
 
-## Usage
+To depend on Talents in a baseline:
 
-### What is a Talent?
-
-A talent is only a trait definition. This library uses regular traits as talents. This is in order of reuse the existing 
-infrastructure of Pharo. 
-
-When you add a talent to an object all the behavior and slots of the trait used as a talent are flatenized in the object. 
-
-Any trait composition can be used to as a talent, allowing more complex talented objects.
-
-### Adding a Talent
-
-The library provides two ways of adding a talent to an object, the first one returns a copy of the object with the new 
-"enhanced" behavior and the second one modifies the receiver of the message.
-
-For creating a copy you should use:
-
-```
-newObject := anObject copyWithTalent:aTalent
+```Smalltalk
+spec
+	baseline: 'Talents'
+	with: [ spec repository: 'github://pharo-contributions/pharo-talents:v4.0.0/src' ]
 ```
 
-For talenting an existing object:
+Replace `v4.0.0` by the [release of your choice](https://github.com/pharo-contributions/pharo-talents/releases) tag to depend on a fixed version.
 
-```
-anObject addTalent: aTalent
-```
+## Adding and removing talents
 
-As any Trait composition can be used as a Talent, we can use the operations in traits. 
-For example, we can alias one of the selector in the talent.
+The examples below use a trait `TGreeting` with an instance-side method `greeting` answering `'Hello'`.
 
-```
-anObject addTalent: (aTalent @ {#originalSelector -> #aliasSelector}) 
-```
+`addTalent:` adds a talent to the receiver:
 
-### Removing a Talent
-
-Removing a talent is also straight forward.
-
-```
-anObject removeTalent: aTalent.
+```Smalltalk
+point := 3 @ 4.
+point addTalent: TGreeting.
+point greeting. "'Hello'"
+(5 @ 6) respondsTo: #greeting. "false"
 ```
 
-If an object has more than one talent only the passed talent is removed from the object.
+The object keeps its identity: every reference to it sees the talent. Its class becomes an anonymous subclass of its original class, so `point isKindOf: Point` is still true. The class-side methods of the trait are available on `point class`.
 
-### Composition Operations
+`removeTalent:` removes it again. If the object has other talents, they stay:
 
-As said before any trait composition operation can be used as talents.
-
-When two talents are added to an object they are sequenced in a trait composition:
-
-```
-anObject addTalent: aTalent
-anObject addTalent: otherTalent
+```Smalltalk
+point removeTalent: TGreeting.
+point respondsTo: #greeting. "false"
 ```
 
-is equivalent to:
+`copyWithTalent:` and `copyWithoutTalent:` do the same on a copy and leave the receiver unchanged:
 
-```
-anObject addTalent: aTalent + otherTalent.
+```Smalltalk
+talentedPoint := (7 @ 8) copyWithTalent: TGreeting.
+plainPoint := talentedPoint copyWithoutTalent: TGreeting.
 ```
 
-Other more complex operations can be performed using the trait algebra. For more details check the class TaAbstractComposition.
+A talent is not copied into the object: when a method of the trait changes, the objects that have the talent use the new version.
+
+## Talents with state
+
+The slots of a trait are added to the object, and the values of its existing slots are kept.
+
+A trait can define a method `initializeTalent`. It runs on the object when the talent is added. Adding another talent later does not run it again.
+
+```Smalltalk
+"TCounter has a slot count and the methods:
+	initializeTalent
+		count := 0
+
+	increment
+		count := count + 1
+
+	count
+		^ count"
+
+point := 3 @ 4.
+point addTalent: TCounter.
+point increment; increment.
+point count. "2"
+```
+
+Each trait of a composition can define its own `initializeTalent`: Pharo renames it to `initializeTalent_` followed by the name of the trait, so they do not clash.
+
+## Composing talents
+
+A talent can be any trait composition, built with the operators of Pharo traits. Adding several talents one after the other gives the same object as adding their sum.
+
+| Operator | Example | Effect |
+|---|---|---|
+| `+` | `TGreeting + TCounter` | Both talents |
+| `-` | `TCounter - { #increment }` | Without the listed methods |
+| `@` | `TGreeting @ { #hello -> #greeting }` | Adds `hello` as another name of `greeting` |
+| `@=` | `TGreeting asTraitComposition @= { #hello -> #greeting }` | Like `@`, and the methods of the talent that send `greeting` send `hello` instead |
+| `@@` | `TCounter @@ { #count -> #total }` | Renames the slot `count` to `total`, also in the methods of the talent |
+
+```Smalltalk
+point addTalent: TGreeting @ { #hello -> #greeting }.
+point hello. "'Hello'"
+```
+
+A trait does not understand `@=`: send it to `asTraitComposition` first. See `TaAbstractComposition` for the other operations.
+
+## Adding traits to classes
+
+`copyWithTrait:` answers an anonymous subclass of the receiver that uses the trait. The receiver does not change:
+
+```Smalltalk
+greetingPoint := Point copyWithTrait: TGreeting.
+greetingPoint new greeting. "'Hello'"
+```
+
+`addTrait:` adds another trait to a class answered by `copyWithTrait:`. Its existing instances get the new trait, and the values of its class-side variables are kept:
+
+```Smalltalk
+greetingPoint addTrait: TCounter.
+```
+
+`addTrait:` only works on the classes created by Talents. On another class, such as `Point`, it signals an error. Use `copyWithTrait:` instead.
+
+## How it works
+
+`TalentInstaller` does the work behind these messages. To add a talent to an object, it creates an anonymous subclass of the object's class that uses the talent, copies the object into an instance of that subclass, and makes the object `becomeForward:` the copy. Objects with the same original class and the same talents share the same anonymous class.
+
+On Pharo 9 and 10, the baseline also loads `Talents-Pharo9-10`, which fixes a bug of the traits of these versions that prevented `initializeTalent` from running.
