@@ -1,1 +1,1 @@
-Package { #name : #Talents }
+Package { #name : 'Talents' }

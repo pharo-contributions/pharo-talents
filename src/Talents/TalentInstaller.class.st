@@ -23,18 +23,20 @@ The messages of `Object` and `Class` in the `*Talents` protocol send their work 
 - **uniqueInstance** (`TalentInstaller`): the instance used by the `*Talents` messages. It is `nil` until first used and after `TalentInstaller class>>#reset`.
 "
 Class {
-	#name : #TalentInstaller,
-	#superclass : #Object,
+	#name : 'TalentInstaller',
+	#superclass : 'Object',
 	#instVars : [
 		'talentedClasses'
 	],
 	#classInstVars : [
 		'uniqueInstance'
 	],
-	#category : #'Talents-Installer'
+	#category : 'Talents-Installer',
+	#package : 'Talents',
+	#tag : 'Installer'
 }
 
-{ #category : #'class initialization' }
+{ #category : 'class initialization' }
 TalentInstaller class >> reset [
 	uniqueInstance ifNotNil: [ :installer |
 		installer
@@ -43,12 +45,12 @@ TalentInstaller class >> reset [
 	uniqueInstance := nil.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TalentInstaller class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
 ]
 
-{ #category : #'public API' }
+{ #category : 'public API' }
 TalentInstaller >> addTalent: aClass toObject: anObject [
 	| newObject |
 	newObject := self doCopyObject: anObject withTalent: aClass.
@@ -56,7 +58,7 @@ TalentInstaller >> addTalent: aClass toObject: anObject [
 	^ newObject
 ]
 
-{ #category : #'public API' }
+{ #category : 'public API' }
 TalentInstaller >> addTrait: aTrait toClass: aClass [
 	| traitedClass |
 	traitedClass := self doCopyClass: aClass withTrait: aTrait asTraitComposition.
@@ -69,22 +71,22 @@ TalentInstaller >> addTrait: aTrait toClass: aClass [
 	^ traitedClass
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> calculateNewTalentFor: aClass adding: aTalent [
 	^ talentedClasses at: aClass ifPresent: [ :talent | talent + aTalent ] ifAbsent: [ aTalent ]
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> calculateNewTalentFor: anObject removing: aTalent [
 	^ talentedClasses at: anObject class ifPresent: [ :talent | talent without: aTalent ] ifAbsent: [ self error: 'The object has no talents' ]
 ]
 
-{ #category : #'public API' }
+{ #category : 'public API' }
 TalentInstaller >> copyClass: aTargetClass withTrait: trait [
 	^ self doCopyClass: aTargetClass withTrait: trait asTraitComposition
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> copyObject: oldObject withNewClass: newClass [
 	| newObject |
 	
@@ -101,21 +103,21 @@ TalentInstaller >> copyObject: oldObject withNewClass: newClass [
 	^ newObject
 ]
 
-{ #category : #'public API' }
+{ #category : 'public API' }
 TalentInstaller >> copyObject: anObject withTalent: aClass [
 	^ (self doCopyObject: anObject withTalent: aClass)
 		postCopy;
 		yourself
 ]
 
-{ #category : #'public API' }
+{ #category : 'public API' }
 TalentInstaller >> copyObject: anObject withoutTalent: aClass [
 	^ (self doCopyObject: anObject withoutTalent: aClass)
 		postCopy;
 		yourself
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> doCopyClass: aTargetClass withTrait: traitToAdd [
 	| originalClass calculatedTalent |
 
@@ -125,7 +127,7 @@ TalentInstaller >> doCopyClass: aTargetClass withTrait: traitToAdd [
 	^ self extendClass: originalClass with: calculatedTalent.
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> doCopyObject: anObject withTalent: aTalent [
 	| newObject newClass talentToAdd |
 
@@ -136,7 +138,7 @@ TalentInstaller >> doCopyObject: anObject withTalent: aTalent [
 	^ newObject
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> doCopyObject: anObject withoutTalent: aClass [
 
 	| originalClass newObject newClass calculatedTalent talentToRemove |
@@ -152,7 +154,7 @@ TalentInstaller >> doCopyObject: anObject withoutTalent: aClass [
 	^ newObject
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> extendClass: aClass with: aTalent [
 	| newClass |
 	talentedClasses associations 
@@ -171,19 +173,19 @@ TalentInstaller >> extendClass: aClass with: aTalent [
 	^ newClass
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> findOriginalClass: aClass [
 	^ talentedClasses at: aClass ifPresent: [ aClass superclass ] ifAbsent: [ aClass ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 TalentInstaller >> initialize [
 
 	super initialize.
 	talentedClasses := WeakKeyDictionary new
 ]
 
-{ #category : #'public API' }
+{ #category : 'public API' }
 TalentInstaller >> removeTalent: aClass fromObject: anObject [
 	| newObject |
 	newObject := self doCopyObject: anObject withoutTalent: aClass.
@@ -191,13 +193,13 @@ TalentInstaller >> removeTalent: aClass fromObject: anObject [
 	^ newObject
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> talent: aTalent addedTo: anObject [
 
 	aTalent initializeObject: anObject
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> unregisterFromTraits: aClass [
 	"The class is about to be replaced by another one or forgotten. If it stays registered as a user of its traits, they will try to update it, and the obsolete class can break them."
 
@@ -205,12 +207,12 @@ TalentInstaller >> unregisterFromTraits: aClass [
 	aClass class traitComposition allTraits do: [ :trait | trait removeUser: aClass class ]
 ]
 
-{ #category : #operations }
+{ #category : 'operations' }
 TalentInstaller >> unregisterTalentedClasses [
 	talentedClasses keysDo: [ :class | self unregisterFromTraits: class ]
 ]
 
-{ #category : #'events handling' }
+{ #category : 'events handling' }
 TalentInstaller >> unsubscribe [
 	SystemAnnouncer uniqueInstance unsubscribe: self.
 ]

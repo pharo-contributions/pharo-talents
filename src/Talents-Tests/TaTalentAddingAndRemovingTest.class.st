@@ -1,10 +1,12 @@
 Class {
-	#name : #TaTalentAddingAndRemovingTest,
-	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests-Tests'
+	#name : 'TaTalentAddingAndRemovingTest',
+	#superclass : 'TaAbstractTalentTest',
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentAddingAndRemovingTest >> testAddingASecondTalentDoNotReinitializeTheFirst [
 	| x t1 t2 |
 	x := Object new.
@@ -32,7 +34,7 @@ TaTalentAddingAndRemovingTest >> testAddingASecondTalentDoNotReinitializeTheFirs
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentAddingAndRemovingTest >> testRemovingADepthAliasTalent [
 	| x |
 	x := Object new.
@@ -48,7 +50,7 @@ TaTalentAddingAndRemovingTest >> testRemovingADepthAliasTalent [
 	self should: [ x mRecursive:5 ] raise: Error.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentAddingAndRemovingTest >> testRemovingASingleTalent [
 
 	| x |
@@ -63,7 +65,7 @@ TaTalentAddingAndRemovingTest >> testRemovingASingleTalent [
 	self assert: x class identicalTo: Object
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentAddingAndRemovingTest >> testRemovingAnAliasTalent [
 	| x |
 	x := Object new.
@@ -81,7 +83,7 @@ TaTalentAddingAndRemovingTest >> testRemovingAnAliasTalent [
 	self should: [ x aM2 ] raise: Error
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TaTalentAddingAndRemovingTest >> testRemovingSecondTalent [
 	| x |
 	x := Object new.

@@ -1,10 +1,12 @@
 Class {
-	#name : #TaChangingTalentTest,
-	#superclass : #TaAbstractTalentTest,
-	#category : #'Talents-Tests-Tests'
+	#name : 'TaChangingTalentTest',
+	#superclass : 'TaAbstractTalentTest',
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaChangingTalentTest >> testAddingMethodInADeepAliasTalent [
 	| x | 
 	x := Object new.
@@ -19,7 +21,7 @@ TaChangingTalentTest >> testAddingMethodInADeepAliasTalent [
 	self assert: x anotherMethod equals: 33.
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaChangingTalentTest >> testAddingMethodInATalent [
 	| x | 
 	x := Object new.
@@ -34,7 +36,7 @@ TaChangingTalentTest >> testAddingMethodInATalent [
 	self assert: x anotherMethod equals: 33.
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaChangingTalentTest >> testChangingAMethodInATalent [
 	| x | 
 	x := Object new.
@@ -49,7 +51,7 @@ TaChangingTalentTest >> testChangingAMethodInATalent [
 	self assert: x someMessage equals: 33.
 ]
 
-{ #category : #'tests-traits' }
+{ #category : 'tests-traits' }
 TaChangingTalentTest >> testChangingAMethodInATrait [
 	| x traitedClass | 
 	traitedClass := Object copyWithTrait: taTestTalent.
@@ -64,7 +66,7 @@ TaChangingTalentTest >> testChangingAMethodInATrait [
 	self assert: x someMessage equals: 33.
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaChangingTalentTest >> testChangingMethodInADeepAliasTalent [
 	| x | 
 	x := Object new.
@@ -79,7 +81,7 @@ TaChangingTalentTest >> testChangingMethodInADeepAliasTalent [
 	self assert: x newMessage equals: 33.
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaChangingTalentTest >> testRemovingAMethodInATalent [
 	| x | 
 	x := Object new.
@@ -92,7 +94,7 @@ TaChangingTalentTest >> testRemovingAMethodInATalent [
 	self should: [x someMessage] raise: MessageNotUnderstood.
 ]
 
-{ #category : #'tests-talents' }
+{ #category : 'tests-talents' }
 TaChangingTalentTest >> testRemovingMethodInADeepAliasTalent [
 	| x | 
 	x := Object new.

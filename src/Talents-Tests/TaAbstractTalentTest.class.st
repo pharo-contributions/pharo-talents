@@ -1,6 +1,6 @@
 Class {
-	#name : #TaAbstractTalentTest,
-	#superclass : #TestCase,
+	#name : 'TaAbstractTalentTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'taTestTalentUsingAMessageDefined',
 		'taTestTalent',
@@ -12,10 +12,12 @@ Class {
 		'createdClasses',
 		'taTalentWithClassSide'
 	],
-	#category : #'Talents-Tests-Tests'
+	#category : 'Talents-Tests-Tests',
+	#package : 'Talents-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TaAbstractTalentTest >> newClass: aName with: slots [
 	| class |
 	class := self class classInstaller make: [ :builder |
@@ -28,12 +30,12 @@ TaAbstractTalentTest >> newClass: aName with: slots [
 	^class.
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TaAbstractTalentTest >> newTalent: aName [
 	^ self newTalent:aName with:#().
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TaAbstractTalentTest >> newTalent: aName with: slots [
 	| class |
 	class := self class classInstaller make: [ :builder |
@@ -47,7 +49,7 @@ TaAbstractTalentTest >> newTalent: aName with: slots [
 	^class.
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 TaAbstractTalentTest >> setUp [
 
 	super setUp.
@@ -113,7 +115,7 @@ TaAbstractTalentTest >> setUp [
 	'
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 TaAbstractTalentTest >> tearDown [
 	TalentInstaller reset.
 	createdClasses do:#removeFromSystem.
