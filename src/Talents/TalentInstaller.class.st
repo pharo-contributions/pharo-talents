@@ -66,6 +66,8 @@ TalentInstaller >> addTrait: aTrait toClass: aClass [
 	(talentedClasses includesKey: aClass) ifFalse: [ ^ self error: 'Talents can only add a trait to a class it created. Use copyWithTrait: instead' ].
 
 	traitedClass := self doCopyClass: aClass withTrait: aTrait asTraitComposition.
+	self copyClassSideStateOf: aClass to: traitedClass.
+	self migrateInstancesOf: aClass to: traitedClass.
 	self unregisterFromTraits: aClass.
 	talentedClasses removeKey: aClass ifAbsent: [ ].
 	aClass becomeForward: traitedClass copyHash: true.
@@ -88,6 +90,14 @@ TalentInstaller >> calculateNewTalentFor: anObject removing: aTalent [
 { #category : 'public API' }
 TalentInstaller >> copyClass: aTargetClass withTrait: trait [
 	^ self doCopyClass: aTargetClass withTrait: trait asTraitComposition
+]
+
+{ #category : 'operations' }
+TalentInstaller >> copyClassSideStateOf: oldClass to: newClass [
+	"Copy the values of the class-side variables. The slots defined by Class itself describe the class and are not copied."
+
+	newClass class allSlots do: [ :newSlot |
+		(Class hasSlotNamed: newSlot name) ifFalse: [ oldClass class slotNamed: newSlot name ifFound: [ :oldSlot | newSlot write: (oldSlot read: oldClass) to: newClass ] ] ]
 ]
 
 { #category : 'operations' }
@@ -187,6 +197,15 @@ TalentInstaller >> initialize [
 
 	super initialize.
 	talentedClasses := WeakKeyDictionary new
+]
+
+{ #category : 'operations' }
+TalentInstaller >> migrateInstancesOf: oldClass to: newClass [
+	"The instances of oldClass do not have room for the slots added by newClass, so they are replaced by copies."
+
+	| instances |
+	instances := oldClass allInstances asArray.
+	instances elementsForwardIdentityTo: (instances collect: [ :instance | self copyObject: instance withNewClass: newClass ]) copyHash: true
 ]
 
 { #category : 'public API' }

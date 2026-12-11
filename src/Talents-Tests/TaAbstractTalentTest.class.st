@@ -37,16 +37,24 @@ TaAbstractTalentTest >> newTalent: aName [
 
 { #category : 'instance creation' }
 TaAbstractTalentTest >> newTalent: aName with: slots [
+
+	^ self newTalent: aName with: slots classSlots: #(  )
+]
+
+{ #category : 'instance creation' }
+TaAbstractTalentTest >> newTalent: aName with: slots classSlots: classSlots [
+
 	| class |
 	class := self class classInstaller make: [ :builder |
-		builder
-			name: aName;
-			slots: slots;
-			package: 'Talents-Tests-TestClasses';
-			beTrait ].
-	createdClasses add:class.
-	
-	^class.
+		         builder
+			         name: aName;
+			         slots: slots;
+			         classSlots: classSlots;
+			         package: 'Talents-Tests-TestClasses';
+			         beTrait ].
+	createdClasses add: class.
+
+	^ class
 ]
 
 { #category : 'running' }
