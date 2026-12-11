@@ -1,7 +1,7 @@
 "
 I add talents (traits) to single objects and remove them, without changing the class of other instances.
 
-To add a talent to an object, I create an anonymous subclass of its class that uses the talent, copy the object into an instance of that subclass, and make the old object `becomeForward:` the copy. Removing a talent does the same with the remaining talents, or with the original class when none is left. `Class>>#addTrait:` does the same for a class itself.
+To add a talent to an object, I create an anonymous subclass of its class that uses the talent, copy the object into an instance of that subclass, and make the old object `becomeForward:` the copy. Removing a talent does the same with the remaining talents, or with the original class when none is left. `Class>>#addTrait:` does the same for a class that I created, such as one answered by `Class>>#copyWithTrait:`.
 
 The messages of `Object` and `Class` in the `*Talents` protocol send their work to my unique instance.
 
@@ -60,10 +60,14 @@ TalentInstaller >> addTalent: aClass toObject: anObject [
 
 { #category : 'public API' }
 TalentInstaller >> addTrait: aTrait toClass: aClass [
+
 	| traitedClass |
+	"The new class is a subclass of the original class. If aClass is the original class, it would become its own superclass"
+	(talentedClasses includesKey: aClass) ifFalse: [ ^ self error: 'Talents can only add a trait to a class it created. Use copyWithTrait: instead' ].
+
 	traitedClass := self doCopyClass: aClass withTrait: aTrait asTraitComposition.
 	self unregisterFromTraits: aClass.
-	talentedClasses removeKey: aClass ifAbsent: [  ].
+	talentedClasses removeKey: aClass ifAbsent: [ ].
 	aClass becomeForward: traitedClass copyHash: true.
 	"The new class was registered with its own hash, and it now has the hash of aClass"
 	talentedClasses rehash.

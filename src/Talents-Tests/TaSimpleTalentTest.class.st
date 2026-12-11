@@ -86,6 +86,15 @@ TaSimpleTalentTest >> testAddingSimpleTrait [
 	self deny: (Object canUnderstand: #someMessage).
 ]
 
+{ #category : 'tests-traits' }
+TaSimpleTalentTest >> testAddingTraitToAClassNotCreatedByTalents [
+
+	self should: [ TaTestClassWithInstanceVariable addTrait: taTestTalent ] raise: Error.
+
+	self deny: TaTestClassWithInstanceVariable superclass identicalTo: TaTestClassWithInstanceVariable.
+	self deny: (TaTestClassWithInstanceVariable canUnderstand: #someMessage)
+]
+
 { #category : 'tests-talents' }
 TaSimpleTalentTest >> testClassSideMethods [
 	| x |
@@ -96,6 +105,16 @@ TaSimpleTalentTest >> testClassSideMethods [
 	
 	self assert: x class aClassMessage equals: 42.
 
+]
+
+{ #category : 'tests-traits' }
+TaSimpleTalentTest >> testClassSideMethodsOfACopiedClass [
+
+	| traitedClass |
+	traitedClass := TaTestClassWithInstanceVariable copyWithTrait: taTalentWithClassSide.
+
+	self assert: traitedClass aClassMessage equals: 42.
+	self deny: (TaTestClassWithInstanceVariable class canUnderstand: #aClassMessage)
 ]
 
 { #category : 'tests-talents' }
